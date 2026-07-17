@@ -1,8 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // --- SVG icon strings defined first so they're available before any function calls ---
+    const sunIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19.5" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="12" x2="4.5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="19.5" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4.93" y1="4.93" x2="6.64" y2="6.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="17.36" y1="17.36" x2="19.07" y2="19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="19.07" y1="4.93" x2="17.36" y2="6.64" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6.64" y1="17.36" x2="4.93" y2="19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+    const moonIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
     // Theme toggle logic
     const themeToggleBtns = document.querySelectorAll('.theme-toggle');
     const currentTheme = localStorage.getItem('theme') || 'dark'; // default dark for modern SaaS styling
-    
+
+    function updateThemeIcon(theme) {
+        themeToggleBtns.forEach(btn => {
+            if (theme === 'dark') {
+                btn.innerHTML = sunIcon; // Sun icon — click to switch to Light Mode
+                btn.title = 'Switch to Light Mode';
+            } else {
+                btn.innerHTML = moonIcon; // Moon icon — click to switch to Dark Mode
+                btn.title = 'Switch to Dark Mode';
+            }
+        });
+    }
+
     document.documentElement.setAttribute('data-theme', currentTheme);
     updateThemeIcon(currentTheme);
 
@@ -16,21 +32,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    function updateThemeIcon(theme) {
-        themeToggleBtns.forEach(btn => {
-            if (theme === 'dark') {
-                btn.innerHTML = '☀️'; // Sun icon for light option
-                btn.title = 'Switch to Light Mode';
+    // RTL Toggle logic
+    const rtlToggleBtns = document.querySelectorAll('.rtl-toggle');
+    const currentDir = localStorage.getItem('dir') || 'ltr';
+
+    function updateRtlButton(dir) {
+        rtlToggleBtns.forEach(btn => {
+            btn.textContent = '⇄';
+            if (dir === 'rtl') {
+                btn.title = 'Switch to Left to Right';
             } else {
-                btn.innerHTML = '🌙'; // Moon icon for dark option
-                btn.title = 'Switch to Dark Mode';
+                btn.title = 'Switch to Right to Left';
             }
         });
     }
 
-    // RTL Toggle logic
-    const rtlToggleBtns = document.querySelectorAll('.rtl-toggle');
-    const currentDir = localStorage.getItem('dir') || 'ltr';
     document.body.setAttribute('dir', currentDir);
     updateRtlButton(currentDir);
 
@@ -43,17 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
             updateRtlButton(newDir);
         });
     });
-
-    function updateRtlButton(dir) {
-        rtlToggleBtns.forEach(btn => {
-            btn.textContent = '⇄';
-            if (dir === 'rtl') {
-                btn.title = 'Switch to Left to Right';
-            } else {
-                btn.title = 'Switch to Right to Left';
-            }
-        });
-    }
 
     // Active navigation link highlighting
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';

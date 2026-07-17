@@ -1,10 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#818cf8;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#db2777;stop-opacity:1" />
     </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f0abfc;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#grad)"/>
-  <text x="32" y="46" font-family="Outfit, Arial, sans-serif" font-size="38" font-weight="800" fill="white" text-anchor="middle">P</text>
+  <!-- Background with rounded corners -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)"/>
+  <!-- Subtle inner glow overlay -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" opacity="0.3"/>
+
+  <!-- Microphone body -->
+  <rect x="24" y="10" width="16" height="22" rx="8" fill="url(#iconGrad)" filter="url(#glow)"/>
+
+  <!-- Microphone stand arc -->
+  <path d="M17 30 Q17 44 32 44 Q47 44 47 30" fill="none" stroke="url(#iconGrad)" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- Stand pole -->
+  <line x1="32" y1="44" x2="32" y2="52" stroke="url(#iconGrad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Stand base -->
+  <line x1="24" y1="52" x2="40" y2="52" stroke="url(#iconGrad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sound wave arcs (left) -->
+  <path d="M14 22 Q10 28 14 34" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M8 18 Q2 28 8 38" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Sound wave arcs (right) -->
+  <path d="M50 22 Q54 28 50 34" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M56 18 Q62 28 56 38" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
 </svg>
