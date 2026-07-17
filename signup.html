@@ -252,6 +252,15 @@
         .auth-switch a:hover { text-decoration: underline; }
 
         @media (max-width: 480px) {
+            body {
+                flex-direction: column;
+                justify-content: center;
+            }
+            .auth-controls {
+                position: static;
+                align-self: flex-end;
+                margin-bottom: 1rem;
+            }
             .auth-card { padding: 2rem 1.5rem; }
             .auth-socials { flex-direction: column; }
         }
