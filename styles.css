@@ -745,6 +745,23 @@ header {
     background: var(--primary-light);
 }
 
+.sidebar-icon {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    stroke-width: 2px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.sidebar-item a:hover .sidebar-icon,
+.sidebar-item.active a .sidebar-icon {
+    transform: scale(1.1) translateY(-1px);
+}
+
 .main-content {
     flex: 1;
     padding: 2rem 3rem;
